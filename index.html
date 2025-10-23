@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IPHONE QUOTED GENERATOR - NAZRIL</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+      background: linear-gradient(135deg, #0a0a1a 0%, #12122e 50%, #0a0a1a 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Background minimal */
+    .bg-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.4;
+    }
+    
+    .particle {
+      position: absolute;
+      background: rgba(0, 195, 255, 0.2);
+      border-radius: 50%;
+      animation: float 6s infinite ease-in-out;
+      box-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+    
+    /* Container utama */
+    .container {
+      width: 100%;
+      max-width: 400px;
+    }
+    
+    /* Kartu utama */
+    .card {
+      background: rgba(10, 10, 26, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 195, 255, 0.3);
+      border-radius: 20px;
+      padding: 30px 25px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 195, 255, 0.2);
+    }
+    
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .app-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #00c3ff, #0066ff);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 20px;
+      box-shadow: 0 0 15px rgba(0, 195, 255, 0.7);
+    }
+    
+    .title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 195, 255, 0.7);
+    }
+    
+    .subtitle {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 400;
+    }
+    
+    /* Form inputs */
+    .input-group {
+      margin-bottom: 20px;
+    }
+    
+    .input-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 8px;
+      padding-left: 5px;
+    }
+    
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(0, 195, 255, 0.1);
+      border: 1px solid rgba(0, 195, 255, 0.3);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 16px;
+      transition: all 0.2s ease;
+      box-shadow: 0 0 10px rgba(0, 195, 255, 0.1);
+    }
+    
+    .input-field:focus {
+      outline: none;
+      border-color: rgba(0, 195, 255, 0.8);
+      background: rgba(0, 195, 255, 0.15);
+      box-shadow: 0 0 15px rgba(0, 195, 255, 0.3);
+    }
+    
+    .input-field::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+    
+    /* Tombol */
+    .btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #00c3ff, #0066ff);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 10px;
+      box-shadow: 0 0 15px rgba(0, 195, 255, 0.5);
+    }
+    
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0, 195, 255, 0.7);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    /* Loading state */
+    .loading {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(0, 195, 255, 0.2);
+      border-top: 3px solid #00c3ff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .loading-text {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    /* Result state */
+    .result {
+      display: none;
+      text-align: center;
+    }
+    
+    .result-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0, 195, 255, 0.7);
+    }
+    
+    .result-image {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0, 195, 255, 0.3);
+      box-shadow: 0 0 15px rgba(0, 195, 255, 0.2);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(0, 195, 255, 0.5);
+      margin-top: 5px;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(0, 195, 255, 0.1);
+      box-shadow: 0 4px 15px rgba(0, 195, 255, 0.3);
+    }
+    
+    /* Animasi halus */
+    .fade-in {
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background particles -->
+  <div class="bg-particles" id="particles"></div>
+  
+  <!-- Container utama -->
+  <div class="container">
+    <div class="card fade-in" id="mainCard">
+      <!-- Header -->
+      <div class="header">
+        <div class="app-icon">🥶</div>
+        <h1 class="title">Iphone Quoted Generator</h1>
+        <p class="subtitle">NIH IQC BUAT KALIAN YANG PEMAIN JJ😜</p>
+      		<p2 class="subtitle">Created By Nazril - 2025</p2>
+      </div>
+      
+      <!-- Form input -->
+      <div class="input-group">
+        <label class="input-label">Waktu</label>
+        <input type="text" id="time" class="input-field" placeholder="18:30" />
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Baterai (%)</label>
+        <input type="number" id="battery" class="input-field" placeholder="75" min="0" max="100" />
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Operator</label>
+        <input type="text" id="carrier" class="input-field" placeholder="Telkomsel" />
+      </div>
+      
+      <div class="input-group">
+        <label class="input-label">Pesan</label>
+        <input type="text" id="message" class="input-field" placeholder="Woi kacung" />
+      </div>
+      
+      <button class="btn" onclick="generateImage()">Buat Gambar</button>
+    </div>
+    
+    <!-- Loading state -->
+    <div class="card loading" id="loadingCard">
+      <div class="spinner"></div>
+      <p class="loading-text">Membuat gambar...</p>
+    </div>
+    
+    <!-- Result state -->
+    <div class="card result" id="resultCard">
+      <h2 class="result-title">Gambar Siap!</h2>
+      <img id="resultImage" class="result-image" src="" alt="Hasil" />
+      <a id="downloadLink" download="iqc-iphone.jpg">
+        <button class="btn">Download</button>
+      </a>
+      <button class="btn btn-secondary" onclick="resetForm()">Buat Lagi</button>
+    </div>
+  </div>
+
+  <script>
+    // Buat background particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.width = Math.random() * 4 + 2 + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(particle);
+      }
+    }
+    
+    // Tampilkan state tertentu
+    function showState(state) {
+      document.getElementById('mainCard').style.display = state === 'main' ? 'block' : 'none';
+      document.getElementById('loadingCard').style.display = state === 'loading' ? 'flex' : 'none';
+      document.getElementById('resultCard').style.display = state === 'result' ? 'block' : 'none';
+    }
+    
+    // Generate gambar
+    function generateImage() {
+      const time = document.getElementById('time').value.trim();
+      const battery = document.getElementById('battery').value.trim();
+      const carrier = document.getElementById('carrier').value.trim();
+      const message = document.getElementById('message').value.trim();
+      
+      if (!time || !battery || !carrier || !message) {
+        alert('Harap lengkapi semua field!');
+        return;
+      }
+      
+      showState('loading');
+      
+      const url = `https://brat.siputzx.my.id/iphone-quoted?time=${encodeURIComponent(time)}&batteryPercentage=${battery}&carrierName=${encodeURIComponent(carrier)}&messageText=${encodeURIComponent(message)}&emojiStyle=apple`;
+      
+      const resultImage = document.getElementById('resultImage');
+      const downloadLink = document.getElementById('downloadLink');
+      
+      resultImage.src = url;
+      resultImage.onload = () => {
+        downloadLink.href = url;
+        showState('result');
+      };
+      
+      resultImage.onerror = () => {
+        alert('Gagal membuat gambar. Coba lagi.');
+        showState('main');
+      };
+    }
+    
+    // Reset form
+    function resetForm() {
+      document.getElementById('time').value = '';
+      document.getElementById('battery').value = '';
+      document.getElementById('carrier').value = '';
+      document.getElementById('message').value = '';
+      showState('main');
+    }
+    
+    // Support Enter key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter' && document.getElementById('mainCard').style.display !== 'none') {
+        generateImage();
+      }
+    });
+    
+    // Initialize
+    createParticles();
+    showState('main');
+  </script>
+</body>
+</html>
